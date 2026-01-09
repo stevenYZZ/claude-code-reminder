@@ -6,7 +6,7 @@
 
 ### Let Claude Code call you when it needs you
 
-[![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS-blue)](https://github.com/stevenYZZ/claude-code-reminder)
+[![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-blue)](https://github.com/stevenYZZ/claude-code-reminder)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Version](https://img.shields.io/badge/version-1.0.0-orange)](https://github.com/stevenYZZ/claude-code-reminder/releases)
 
@@ -46,6 +46,12 @@ Tab 4: Wait... finished 10 minutes ago 😭
 - 🗣️ **Multi-language support** - Automatic Chinese/English detection
 - 🎯 **Audio alerts** - Perfect for when you're away from screen
 
+### 🖥️ VS Code Terminal Bell (SSH Remote)
+- 🔔 **Terminal bell character** - Works through SSH connections
+- 🌐 **Perfect for remote development** - No audio device needed on server
+- ⚡ **Zero dependencies** - Uses built-in terminal features
+- 🎓 **Campus/Intranet friendly** - Works in restricted network environments
+
 ## 🚀 Quick Start
 
 ### Windows Installation (PowerShell)
@@ -62,6 +68,35 @@ pip install plyer
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/stevenYZZ/claude-code-reminder/master/install.sh | bash
+```
+
+### Linux SSH Remote (VS Code)
+
+For VS Code SSH remote development scenarios:
+
+```bash
+# Download the bell notification script
+curl -fsSL https://raw.githubusercontent.com/stevenYZZ/claude-code-reminder/master/scripts/reminder_vscode_bell.py -o ~/.claude/reminder.py
+
+# Add to ~/.claude/settings.json
+cat >> ~/.claude/settings.json << 'EOF'
+{
+  "hooks": {
+    "Stop": [{"hooks": [{"type": "command", "command": "python3 ~/.claude/reminder.py", "timeout": 1}]}],
+    "Notification": [{"hooks": [{"type": "command", "command": "python3 ~/.claude/reminder.py", "timeout": 1}]}]
+  }
+}
+EOF
+```
+
+**VS Code Settings (Local):** Add to your VS Code `settings.json`:
+```json
+{
+    "terminal.integrated.enableBell": true,
+    "accessibility.signals.terminalBell": {
+        "sound": "on"
+    }
+}
 ```
 
 ### Advanced Options
@@ -127,8 +162,9 @@ If the installation script doesn't work:
 Copy the appropriate script from `scripts/` to `~/.claude/reminder.py`:
 - **Windows (Notifications)**: `scripts/reminder_windows_notify.py` (Recommended)
 - **Windows (Voice)**: `scripts/reminder_windows.py`
-- **macOS**: `scripts/reminder_macos.py`  
-- **Linux**: `scripts/reminder_linux.py`
+- **macOS**: `scripts/reminder_macos.py`
+- **Linux (Local)**: `scripts/reminder_linux.py`
+- **Linux (VS Code SSH Remote)**: `scripts/reminder_vscode_bell.py` (Recommended for SSH)
 
 ### Step 2: Update settings.json
 

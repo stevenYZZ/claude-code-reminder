@@ -6,7 +6,7 @@
 
 ### 让 Claude Code 在需要你时主动"喊"你
 
-[![平台](https://img.shields.io/badge/平台-Windows%20%7C%20macOS-blue)](https://github.com/stevenYZZ/claude-code-reminder)
+[![平台](https://img.shields.io/badge/平台-Windows%20%7C%20macOS%20%7C%20Linux-blue)](https://github.com/stevenYZZ/claude-code-reminder)
 [![许可证](https://img.shields.io/badge/许可证-MIT-green)](LICENSE)
 [![版本](https://img.shields.io/badge/版本-1.0.0-orange)](https://github.com/stevenYZZ/claude-code-reminder/releases)
 
@@ -47,6 +47,12 @@
 - 🌍 **中英双语** - 自动识别系统语言
 - ⚡ **适合离开屏幕** - 在别处工作时也不会错过
 
+### 🖥️ VS Code 终端响铃（SSH 远程开发）
+- 🔔 **终端响铃字符** - 通过 SSH 连接透传
+- 🌐 **完美支持远程开发** - 服务器无需音频设备
+- ⚡ **零依赖** - 使用终端内置功能
+- 🎓 **校园网/内网友好** - 在受限网络环境下也能工作
+
 ## 🚀 快速开始
 
 ### Windows 安装 (PowerShell)
@@ -63,6 +69,35 @@ pip install plyer
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/stevenYZZ/claude-code-reminder/master/install.sh | bash
+```
+
+### Linux SSH 远程开发（VS Code）
+
+适用于 VS Code SSH 远程连接 Linux 服务器的场景：
+
+```bash
+# 下载终端响铃通知脚本
+curl -fsSL https://raw.githubusercontent.com/stevenYZZ/claude-code-reminder/master/scripts/reminder_vscode_bell.py -o ~/.claude/reminder.py
+
+# 添加到 ~/.claude/settings.json
+cat >> ~/.claude/settings.json << 'EOF'
+{
+  "hooks": {
+    "Stop": [{"hooks": [{"type": "command", "command": "python3 ~/.claude/reminder.py", "timeout": 1}]}],
+    "Notification": [{"hooks": [{"type": "command", "command": "python3 ~/.claude/reminder.py", "timeout": 1}]}]
+  }
+}
+EOF
+```
+
+**本地 VS Code 设置：** 在你的本地 VS Code `settings.json` 中添加：
+```json
+{
+    "terminal.integrated.enableBell": true,
+    "accessibility.signals.terminalBell": {
+        "sound": "on"
+    }
+}
 ```
 
 ### 高级选项
@@ -127,8 +162,9 @@ curl -fsSL https://raw.githubusercontent.com/stevenYZZ/claude-code-reminder/mast
 将对应脚本从 `scripts/` 复制到 `~/.claude/reminder.py`：
 - **Windows（通知版）**: `scripts/reminder_windows_notify.py`（推荐）
 - **Windows（语音版）**: `scripts/reminder_windows.py`
-- **macOS**: `scripts/reminder_macos.py`  
-- **Linux**: `scripts/reminder_linux.py`
+- **macOS**: `scripts/reminder_macos.py`
+- **Linux（本地）**: `scripts/reminder_linux.py`
+- **Linux（VS Code SSH 远程）**: `scripts/reminder_vscode_bell.py`（SSH 场景推荐）
 
 ### 步骤 2：更新设置
 
